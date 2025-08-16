@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="map-style.css" />
+  <title>Map</title>
+</head>
+<body>
+  <!-- Wrap the container and SVG in a wrapper so the background and lines share
+       the same coordinate system.  This allows the background to stretch
+       across the full map area while keeping the nodes and connections aligned. -->
+  <div id="map-wrapper">
+    <div id="map-container"></div>
+    <svg id="map-connections" class="map-lines"></svg>
+  </div>
+  <div id="tooltip"></div>
+  <script src="save.js"></script>
+  <script src="map.js"></script>
+</body>
+</html>

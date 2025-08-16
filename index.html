@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Frostbound Trials</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+  <canvas id="snow-canvas"></canvas> <!-- ❄️ Snow Effect Canvas -->
+  <canvas id="ember-canvas"></canvas> <!-- 🔥 Ember Effect Canvas -->
+
+  <div class="start-screen">
+    <h1 class="game-title"><i class="fas fa-snowflake" style="color: white;"></i> Frostbound Trials <i class="fas fa-fire" style="color: white;"></i></h1>
+    <p class="game-subtitle">Face the frozen depths and emerge victorious</p>
+
+    <div class="class-selection">
+      <div class="class-card" data-class="Frost Mage">
+        <img src="assets/icons/frostmage.png" alt="Frost Mage" class="class-icon-image">
+        <div class="class-name">Frost Mage</div>
+      </div>
+      <div class="class-card" data-class="Flamecaller">
+        <img src="assets/icons/flamecaller.png" alt="Flamecaller" class="class-icon-image">
+        <div class="class-name">Flamecaller</div>
+      </div>
+    </div>
+
+    <button id="start-button" class="begin-run-btn" disabled>
+      <i class="fas fa-play"></i> Begin Run
+    </button>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+body {
+  background-color: #0d0d0d;
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+#map-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /*
+   * The map rows use vertical margins to separate themselves.  Due to CSS
+   * margin-collapsing rules, the first and last row margins collapse
+   * outside the container, which means the SVG overlay sized to the
+   * container may not extend far enough to encompass the start row.
+   * To ensure the start row and its connecting lines fall within the
+   * container’s bounding box, increase the top/bottom padding to include
+   * the row margins.  Each map row has 25px top/bottom margin and the
+   * original container padding was 20px on all sides.  Setting the
+   * top/bottom padding to 45px (20px + 25px) ensures the collapsed
+   * margins are accounted for without affecting the left/right padding.
+   */
+  padding-top: 45px;
+  padding-bottom: 45px;
+  padding-left: 20px;
+  padding-right: 20px;
+  /* ensure children (nodes/rows) and the connection SVG stack above the background */
+  z-index: 2;
+}
+
+/*
+ * The wrapper around the map container and the connections SVG must be
+ * positioned relative so that absolutely positioned children (like
+ * #map-connections) are anchored to it rather than the document body.
+ * Without this, the SVG overlay remains fixed on the page while the
+ * map content scrolls, causing the dotted lines to disappear for the
+ * starting row at the bottom of the map.  Setting position: relative
+ * ensures the overlay moves in sync with the map when scrolling.
+ */
+#map-wrapper {
+  position: relative;
+}
+
+/* Add a pseudo-element to render the bridge background behind the map content.  This
+ * stretches the provided image to cover the entire map area regardless of the
+ * number of rows.  The opacity keeps it subtle behind the nodes. */
+#map-container::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('assets/icons/mapbackgroundbridge.png') center top / 100% 100% no-repeat;
+  opacity: 0.55;
+  z-index: 0;
+}
+
+.map-row {
+  display: flex;
+  justify-content: center;
+  margin: 25px 0;
+}
+
+.map-node {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: #222;
+  margin: 0 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 26px;
+  cursor: pointer;
+  border: 2px solid #888;
+  transition: transform 0.2s;
+  position: relative;
+  z-index: 3; /* nodes should render above the connection lines and background */
+}
+
+.map-node.clickable:hover {
+  transform: scale(1.1);
+  border-color: #fff;
+}
+
+.map-node.locked {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+/* Hide empty placeholder nodes (used to keep the boss row centered). */
+.map-node.empty {
+  opacity: 0;
+  border: none;
+  pointer-events: none;
+}
+
+/* Visited nodes can be styled differently if desired (e.g., highlight or dim). */
+.map-node.visited {
+  box-shadow: 0 0 8px rgba(255, 215, 0, 0.6);
+}
+
+#tooltip {
+  position: absolute;
+  background: #111;
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 4px;
+  font-size: 14px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease-in-out;
+}
+
+.map-lines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1; /* place the SVG between the background and the nodes */
+}
+/* Dotted line style for map connections */
+#map-connections line {
+  /*
+   * Define the appearance of the dotted connection lines between nodes.
+   * A neutral grey stroke is used along with a dash pattern to create
+   * a dotted effect.  Rounded line caps smooth the ends of the dashes.
+   */
+  stroke: #888;
+  stroke-dasharray: 4 6;
+  stroke-linecap: round;
+}

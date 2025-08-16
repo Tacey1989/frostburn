@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Frostbound Trials - Combat</title>
+  <link rel="stylesheet" href="combat-style.css" />
+</head>
+<body>
+  <div class="battle-screen">
+    <!-- Enemy area at the top: shows the foe's image, name, HP, block, status icons and intent -->
+    <div class="enemy-area">
+      <div class="enemy-info">
+        <div class="enemy-name" id="enemy-name">Enemy</div>
+        <div class="enemy-intent">
+          <span id="intent-text">?</span>
+        </div>
+        <div class="enemy-stats">
+          <div>HP: <span id="enemy-hp-value">--</span></div>
+          <div>Block: <span id="enemy-block-value">--</span></div>
+          <div id="enemy-status" class="status-icons"></div>
+        </div>
+      </div>
+      <div class="enemy-image">
+        <!-- The image will be set dynamically by combat.js -->
+        <img id="enemy-img" src="" alt="Enemy" />
+      </div>
+    </div>
+
+    <!-- Relic bar sits below the enemy showing player relics with tooltips -->
+    <div class="relic-bar" id="relic-bar"></div>
+
+    <!-- Middle panel shows pile counts and combat log -->
+    <div class="middle-panel">
+      <div class="pile-display">
+        <div class="pile">Draw: <span id="draw-count">--</span></div>
+        <div class="pile">Discard: <span id="discard-count">--</span></div>
+        <div class="pile">Exhaust: <span id="exhaust-count">--</span></div>
+      </div>
+      <ul class="combat-log" id="log-entries"></ul>
+    </div>
+
+    <!-- Player area shows player stats and an end-turn button -->
+    <div class="player-area">
+      <div class="player-info">
+        <div class="player-name" id="player-name">Frost Mage</div>
+        <div class="player-stats">
+          <div>HP: <span id="player-hp-value">--</span></div>
+          <div>Block: <span id="player-block-value">--</span></div>
+          <div>Energy: <span id="energy-value">--</span></div>
+          <div id="player-status" class="status-icons"></div>
+        </div>
+      </div>
+      <button class="end-turn-button" id="end-turn">End Turn</button>
+    </div>
+
+    <!-- Card hand at the bottom for the player -->
+    <div class="card-hand" id="hand"></div>
+
+    <!-- Load dependencies in order: card and relic data, enemies, resolver and combat logic -->
+    <script src="frost-mage-cards.js"></script>
+    <script src="frost-mage-relics.js"></script>
+    <script src="enemies.js"></script>
+    <script src="card-resolver.js"></script>
+    <script src="combat.js"></script>
+  </div>
+</body>
+</html>
